@@ -1,0 +1,16 @@
+# Site analytics/private configuration data
+/logs/*
+!/logs/.gitkeep
+!/logs/.htaccess
+**/.analytics-secret
+**/visits.jsonl
+**/geo-cache.json
+**/.env
+**/.env.*
+!**/.env.example
+# Temporary/editor files
+__pycache__/
+*.pyc
+.DS_Store
+*.swp
+*.swo
