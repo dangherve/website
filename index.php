@@ -45,6 +45,7 @@ $cvProfiles = [
     'avionics' => 'avio',
     'uav' => 'uav',
     'devops' => 'info',
+    'pilot' => 'pilot',
 ];
 
 function cvUrl(string $region, string $lang, string $role, array $cvSuffix, array $cvProfiles): string

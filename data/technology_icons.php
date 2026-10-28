@@ -17,10 +17,8 @@ return [
     ['name' => 'Git', 'mark' => 'Git', 'icon' => 'git.svg'],
     ['name' => 'Bash', 'mark' => 'Sh', 'icon' => 'bash.svg'],
     ['name' => 'AWS', 'mark' => 'AWS', 'icon' => 'aws.svg'],
-    ['name' => 'MATLAB', 'mark' => 'M', 'icon' => 'matlab.svg'],
     ['name' => 'OpenCV', 'mark' => 'CV', 'icon' => 'opencv.svg'],
     ['name' => 'PHP', 'mark' => 'PHP', 'icon' => 'php.svg'],
     ['name' => 'JavaScript', 'mark' => 'JS', 'icon' => 'javascript.svg'],
     ['name' => 'MariaDB', 'mark' => 'DB', 'icon' => 'mariadb.svg'],
-    ['name' => 'GitLab', 'mark' => 'GL', 'icon' => 'gitlab.svg'],
 ];

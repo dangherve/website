@@ -39,7 +39,7 @@ return [
                 'index' => '01',
                 'title' => 'Embarqué & Firmware',
                 'text' => 'Développement proche du matériel pour microcontrôleurs, SBC et systèmes Linux embarqués, avec un accent sur l’intégration et la fiabilité.',
-                'tags' => ['C / C++', 'Python', 'RTOS', 'Bare metal', 'I2C / SPI / UART', 'Yocto / Buildroot'],
+                'tags' => ['C / C++', 'Python', 'RTOS', 'Bare metal', 'I2C / SPI / UART', 'Linux embarqués', 'Buildroot'],
             ],
             [
                 'index' => '02',
@@ -51,13 +51,13 @@ return [
                 'index' => '03',
                 'title' => 'Avionique & UAV',
                 'text' => 'Systèmes aéronautiques, logiciels de vol, simulation et calculateurs embarqués pour drones et applications liées à l’aviation.',
-                'tags' => ['DO-178B/C', 'SCADE', 'Pixhawk', 'QGroundControl', 'SITL / HITL', 'Jetson'],
-            ],
+                 'tags' => ['DO-178B/C', 'SCADE', 'RAC', 'PFD / SVS / TCAS / EGPWS', 'A429 / AFDX / CAN', 'Pixhawk / QGroundControl', 'SITL / HITL', 'Jetson'],
+           ],
             [
                 'index' => '04',
                 'title' => 'Linux & DevOps',
                 'text' => 'Automatisation et infrastructure pour le développement, la CI/CD, les services et des environnements Linux proches de la production.',
-                'tags' => ['Linux', 'Docker', 'Ansible', 'Bash / Python', 'Git', 'Cloud'],
+                'tags' => ['Linux', 'Docker', 'Ansible', 'Bash', 'Python', 'Git', 'Infonuagique'],
             ],
         ],
     ],
@@ -168,7 +168,7 @@ return [
             [
                 'id' => 'chipiecam',
                 'type' => 'EMBARQUÉ / LOGICIEL',
-                'title' => 'ChipieCam',
+                'title' => 'rpiCam',
                 'text' => 'Streaming caméra et commande de LED/GPIO sur Raspberry Pi, avec une attention portée à la fiabilité et à la faible consommation de ressources.',
                 'overview' => 'Streaming léger sur Raspberry Pi, avec commande des LED via GPIO et intégration de services Linux.',
                 'details' => [
@@ -253,6 +253,7 @@ return [
             'avionics' => 'Avionique',
             'uav' => 'UAV / Drone',
             'devops' => 'Linux / DevOps',
+            'pilot' => 'Pilote',
         ],
         'note' => 'Sélectionnez un profil pour afficher son CV à jour dans un nouvel onglet.',
     ],

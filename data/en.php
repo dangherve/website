@@ -39,7 +39,7 @@ return [
                 'index' => '01',
                 'title' => 'Embedded & Firmware',
                 'text' => 'Development close to the hardware for microcontrollers, SBCs and embedded Linux systems, with an emphasis on integration and reliability.',
-                'tags' => ['C / C++', 'Python', 'RTOS', 'Bare metal', 'I2C / SPI / UART', 'Yocto / Buildroot'],
+                'tags' => ['C / C++', 'Python', 'RTOS', 'Bare metal', 'I2C / SPI / UART', 'Embedeed Linux', 'Buildroot'],
             ],
             [
                 'index' => '02',
@@ -51,7 +51,8 @@ return [
                 'index' => '03',
                 'title' => 'Avionics & UAV',
                 'text' => 'Aircraft systems, flight software, simulation and onboard computing for drones and aviation-related applications.',
-                'tags' => ['DO-178B/C', 'SCADE', 'Pixhawk', 'QGroundControl', 'SITL / HITL', 'Jetson'],
+                'tags' => ['DO-178B/C', 'SCADE', 'RAC', 'PFD / SVS / TCAS / EGPWS', 'A429 / AFDX / CAN', 'Pixhawk / QGroundControl', 'SITL / HITL', 'Jetson'],
+
             ],
             [
                 'index' => '04',
@@ -168,7 +169,7 @@ return [
             [
                 'id' => 'chipiecam',
                 'type' => 'EMBEDDED / SOFTWARE',
-                'title' => 'ChipieCam',
+                'title' => 'rpiCam',
                 'text' => 'Lightweight Raspberry Pi camera streaming and LED/GPIO control, with an emphasis on service reliability and modest hardware requirements.',
                 'overview' => 'Lightweight streaming on Raspberry Pi hardware, with control of GPIO-powered LEDs and Linux service integration.',
                 'details' => [
@@ -253,6 +254,7 @@ return [
             'avionics' => 'Avionics',
             'uav' => 'UAV / Drone',
             'devops' => 'Linux / DevOps',
+            'pilot' => 'Pilot',
         ],
         'note' => 'Select a profile to view its latest CV in a new tab.',
     ],
