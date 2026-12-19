@@ -166,6 +166,11 @@ if (!function_exists('dangovh_log_visit')) {
         ];
 
         dangovh_store_visit($record, $config);
+
+        // One alert per browsing visit, not for each page or language switch.
+        require_once __DIR__ . '/visit_notifications.php';
+        $notificationsConfig = require __DIR__ . '/../config/visit_notifications.php';
+        dangovh_notify_visit_once($record, $notificationsConfig);
     }
 }
 

@@ -39,7 +39,7 @@ return [
                 'index' => '01',
                 'title' => 'Embarqué & Firmware',
                 'text' => 'Développement proche du matériel pour microcontrôleurs, SBC et systèmes Linux embarqués, avec un accent sur l’intégration et la fiabilité.',
-                'tags' => ['C / C++', 'Python', 'RTOS', 'Bare metal', 'I2C / SPI / UART', 'Linux embarqués', 'Buildroot'],
+                'tags' => ['C / C++', 'Python', 'RTOS', 'Bare metal', 'I2C / SPI / UART', 'Linux embarqués', 'Yocto / Buildroot'],
             ],
             [
                 'index' => '02',

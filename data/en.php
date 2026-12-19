@@ -39,7 +39,7 @@ return [
                 'index' => '01',
                 'title' => 'Embedded & Firmware',
                 'text' => 'Development close to the hardware for microcontrollers, SBCs and embedded Linux systems, with an emphasis on integration and reliability.',
-                'tags' => ['C / C++', 'Python', 'RTOS', 'Bare metal', 'I2C / SPI / UART', 'Embedeed Linux', 'Buildroot'],
+                'tags' => ['C / C++', 'Python', 'RTOS', 'Bare metal', 'I2C / SPI / UART', 'Embedeed Linux', 'Yocto / Buildroot'],
             ],
             [
                 'index' => '02',
