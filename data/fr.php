@@ -57,7 +57,8 @@ return [
                 'index' => '04',
                 'title' => 'Linux & DevOps',
                 'text' => 'Automatisation et infrastructure pour le développement, la CI/CD, les services et des environnements Linux proches de la production.',
-                'tags' => ['Linux', 'Docker', 'Ansible', 'Bash', 'Python', 'Git', 'Infonuagique'],
+                'tags' => ['Linux', 'Docker', 'Ansible', 'Bash', 'Terraform', 'Python', 'Git', 'Infonuagique'],
+
             ],
         ],
     ],
