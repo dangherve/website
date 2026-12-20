@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" role="img" aria-label="Quadcopter drone">
+  <g stroke="#e2f4ff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M17 19 10 12M31 19l7-7M17 29l-7 7M31 29l7 7"/>
+    <circle cx="8" cy="10" r="5"/>
+    <circle cx="40" cy="10" r="5"/>
+    <circle cx="8" cy="38" r="5"/>
+    <circle cx="40" cy="38" r="5"/>
+    <path d="M8 2v2M40 2v2M8 44v2M40 44v2"/>
+    <rect x="16" y="18" width="16" height="12" rx="4" fill="#2376ae"/>
+    <circle cx="24" cy="24" r="3" fill="#e2f4ff" stroke="none"/>
+    <path d="M20 31v3m8-3v3"/>
+  </g>
+</svg>

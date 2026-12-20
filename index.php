@@ -19,6 +19,11 @@ require_once __DIR__ . '/includes/cv_region.php';
 $cvRegion = dangovh_selected_cv_region($analyticsConfig);
 $technologyIcons = require __DIR__ . '/data/technology_icons.php';
 $projectMedia = require __DIR__ . '/data/project_media.php';
+$flightText = (require __DIR__ . '/data/flight_hours_text.php')[$lang];
+require_once __DIR__ . '/includes/flight_hours.php';
+$flightConfig = require __DIR__ . '/config/flight_hours.php';
+$flightHours = dang_flight_hours_live($flightConfig);
+$flightDesign = ($_GET['flight_design'] ?? '') === 'logbook' ? 'logbook' : 'compact';
 
 // Bilingual text is stored in data/en.php and data/fr.php, while project media
 // is intentionally language-independent (images should not contain text).
@@ -101,6 +106,7 @@ function urlWith(array $changes = []): string
             <a href="#about"><?= htmlspecialchars($content['nav']['about']) ?></a>
             <a href="#skills"><?= htmlspecialchars($content['nav']['skills']) ?></a>
             <a href="#experience"><?= htmlspecialchars($content['nav']['experience']) ?></a>
+            <a href="#flight-hours"><?= htmlspecialchars($flightText['nav']) ?></a>
             <a href="#projects"><?= htmlspecialchars($content['nav']['projects']) ?></a>
             <a href="#cv"><?= htmlspecialchars($content['nav']['cv']) ?></a>
             <a href="#contact"><?= htmlspecialchars($content['nav']['contact']) ?></a>
@@ -246,9 +252,15 @@ function urlWith(array $changes = []): string
         </div>
     </section>
 
+    <section id="flight-hours" class="section flight-section">
+        <div class="container">
+            <?php require __DIR__ . '/includes/flight_compact.php'; ?>
+        </div>
+    </section>
+
     <section id="projects" class="section project-section">
         <div class="container">
-            <p class="section-label">04 / <?= htmlspecialchars($content['nav']['projects']) ?></p>
+            <p class="section-label">05 / <?= htmlspecialchars($content['nav']['projects']) ?></p>
             <h2><?= htmlspecialchars($content['projects']['title']) ?></h2>
             <div class="project-grid">
                 <?php foreach ($content['projects']['items'] as $project): ?>
@@ -327,7 +339,7 @@ function urlWith(array $changes = []): string
     <section id="cv" class="section cv-section">
         <div class="container cv-layout">
             <div>
-                <p class="section-label">05 / CV</p>
+                <p class="section-label">06 / CV</p>
                 <h2><?= htmlspecialchars($content['cv']['title']) ?></h2>
                 <p><?= htmlspecialchars($content['cv']['text']) ?></p>
             </div>
@@ -349,7 +361,7 @@ function urlWith(array $changes = []): string
 
     <section id="contact" class="section contact">
         <div class="container">
-            <p class="section-label">06 / <?= htmlspecialchars($content['contact']['label']) ?></p>
+            <p class="section-label">07 / <?= htmlspecialchars($content['contact']['label']) ?></p>
             <h2><?= htmlspecialchars($content['contact']['title']) ?></h2>
             <p><?= htmlspecialchars($content['contact']['text']) ?></p>
             <div class="contact-links">

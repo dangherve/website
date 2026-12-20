@@ -167,10 +167,21 @@ if (!function_exists('dangovh_log_visit')) {
 
         dangovh_store_visit($record, $config);
 
-        // One alert per browsing visit, not for each page or language switch.
-        require_once __DIR__ . '/visit_notifications.php';
-        $notificationsConfig = require __DIR__ . '/../config/visit_notifications.php';
-        dangovh_notify_visit_once($record, $notificationsConfig);
+        // Optional notifications: a missing config must never take the site offline.
+        $notificationConfigFile = __DIR__ . '/../config/visit_notifications.php';
+        $notificationHandlerFile = __DIR__ . '/visit_notifications.php';
+        if (is_file($notificationConfigFile) && is_readable($notificationConfigFile)
+            && is_file($notificationHandlerFile) && is_readable($notificationHandlerFile)) {
+            try {
+                $notificationsConfig = require $notificationConfigFile;
+                if (is_array($notificationsConfig) && !empty($notificationsConfig['enabled'])) {
+                    require_once $notificationHandlerFile;
+                    dangovh_notify_visit_once($record, $notificationsConfig);
+                }
+            } catch (Throwable $exception) {
+                error_log('Optional visit notifications failed: ' . $exception->getMessage());
+            }
+        }
     }
 }
 

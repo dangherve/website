@@ -207,3 +207,65 @@ document.addEventListener("DOMContentLoaded", () => {
         if (lastTrigger) lastTrigger.focus();
     });
 });
+
+
+// Global preset control: choose "Compact" (all closed) or "Detailed" (all open).
+// Per-category Show/Hide changes only that card. The global pill reflects the
+// current state only if *all* cards match; a mixed state has no active preset.
+document.addEventListener("DOMContentLoaded", () => {
+    const section = document.querySelector("#flight-hours");
+    if (!section) return;
+
+    const details = [...section.querySelectorAll(".flight-aircraft-toggle")];
+    const links = [...section.querySelectorAll("[data-flight-switch] [data-flight-view]")];
+    if (!details.length || links.length !== 2) return;
+
+    function getViewState() {
+        if (details.every((panel) => panel.open)) return "logbook";
+        if (details.every((panel) => !panel.open)) return "compact";
+        return null; // Some aircraft details are expanded, others are collapsed.
+    }
+
+    function updateGlobalSwitch() {
+        const mode = getViewState();
+        links.forEach((link) => {
+            const selected = mode !== null && link.dataset.flightView === mode;
+            link.classList.toggle("is-current", selected);
+            if (selected) link.setAttribute("aria-current", "page");
+            else link.removeAttribute("aria-current");
+        });
+
+        const url = new URL(window.location.href);
+        if (mode === null) url.searchParams.delete("flight_design");
+        else url.searchParams.set("flight_design", mode);
+        window.history.replaceState(
+            window.history.state, "",
+            url.pathname + url.search + url.hash
+        );
+
+        // Keep language links consistent even when no preset is active.
+        document.querySelectorAll(".language a").forEach((languageLink) => {
+            const target = new URL(languageLink.href, window.location.href);
+            if (mode === null) target.searchParams.delete("flight_design");
+            else target.searchParams.set("flight_design", mode);
+            languageLink.href = target.pathname + target.search + target.hash;
+        });
+    }
+
+    links.forEach((link) => {
+        link.addEventListener("click", (event) => {
+            if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            const expandAll = link.dataset.flightView === "logbook";
+            details.forEach((panel) => {
+                panel.open = expandAll;
+            });
+            updateGlobalSwitch();
+        });
+    });
+
+    // Never change another category in response to a single category toggle.
+    details.forEach((panel) => {
+        panel.addEventListener("toggle", updateGlobalSwitch);
+    });
+});
