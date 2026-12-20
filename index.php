@@ -87,6 +87,9 @@ function urlWith(array $changes = []): string
     <meta name="description" content="<?= htmlspecialchars($content['meta']) ?>">
     <title><?= htmlspecialchars($content['firstname']) ?> <?= htmlspecialchars($content['hero']['lastname']) ?> · <?= htmlspecialchars($content['title']) ?></title>
     <link rel="stylesheet" href="<?= htmlspecialchars($basePath . '/assets/css/style.css?v=' . $cssVersion) ?>">
+    <?php if (($_GET['dev_colors'] ?? '') === '1'): ?>
+        <link rel="stylesheet" href="<?= htmlspecialchars($basePath . '/assets/css/dev-color-lab.css?v=' . (filemtime(__DIR__ . '/assets/css/dev-color-lab.css') ?: '1')) ?>">
+    <?php endif; ?>
     <!-- Minimal fallback prevents oversized icons if a static asset is unavailable. -->
     <style>
         .hero-social img { width: 24px; height: 24px; display: block; }
@@ -95,7 +98,10 @@ function urlWith(array $changes = []): string
         .hero { background-size: cover; background-position: center; }
     </style>
 </head>
-<body>
+<body
+    data-dev-lab-css="<?= htmlspecialchars($basePath . '/assets/css/dev-color-lab.css?v=' . (filemtime(__DIR__ . '/assets/css/dev-color-lab.css') ?: '1')) ?>"
+    data-dev-lab-js="<?= htmlspecialchars($basePath . '/assets/js/dev-color-lab.js?v=' . (filemtime(__DIR__ . '/assets/js/dev-color-lab.js') ?: '1')) ?>"
+>
 <header class="site-header">
     <div class="container nav">
         <a class="brand" href="#top">HERVÉ DANG<span>.</span></a>
@@ -384,5 +390,8 @@ function urlWith(array $changes = []): string
 </footer>
 
 <script src="<?= htmlspecialchars($basePath . '/assets/js/main.js?v=' . $jsVersion) ?>"></script>
+<?php if (($_GET['dev_colors'] ?? '') === '1'): ?>
+    <script src="<?= htmlspecialchars($basePath . '/assets/js/dev-color-lab.js?v=' . (filemtime(__DIR__ . '/assets/js/dev-color-lab.js') ?: '1')) ?>"></script>
+<?php endif; ?>
 </body>
 </html>

@@ -1,0 +1,28 @@
+/* Developer-only overlay, loaded with ?dev_colors=1. */
+.dev-color-lab{position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;flex-direction:column;width:min(372px,calc(100vw - 28px));max-height:min(80dvh,710px);overflow:hidden;border:1px solid #afc9e0;border-radius:14px;background:#fff;box-shadow:0 18px 60px rgba(8,33,60,.32);color:#193750;font:13px/1.45 ui-sans-serif,system-ui,sans-serif}
+.dev-color-lab *{box-sizing:border-box}
+.dev-color-lab__header{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#143d61;color:#fff}
+.dev-color-lab__header strong{flex:1;font-size:14px}
+.dev-color-lab button{border:1px solid #aac7de;border-radius:7px;padding:7px 10px;background:#f2f8ff;color:#173d5f;font:inherit;font-weight:650;cursor:pointer}
+.dev-color-lab button:hover{background:#dfeeff}
+.dev-color-lab__header button{padding:5px 8px;background:#28597f;color:#fff;border-color:#6193b7}
+.dev-color-lab__body{padding:12px;overflow:auto}
+.dev-color-lab__intro{margin:0 0 10px;color:#486377;font-size:12px}
+.dev-color-lab details{border:1px solid #d2e4f2;border-radius:8px;margin-bottom:9px}
+.dev-color-lab details summary{padding:9px 10px;color:#143d61;background:#eff6fc;cursor:pointer;font-weight:750}
+.dev-color-lab__rows{padding:6px 9px 9px}
+.dev-color-lab__row{display:grid;grid-template-columns:minmax(0,1fr) 40px 86px;align-items:center;gap:7px;min-height:37px;margin:5px 0}
+.dev-color-lab__row label{color:#254660;font-weight:600}
+.dev-color-lab__row input[type=color]{width:40px;height:32px;padding:2px;border:1px solid #9cbad0;border-radius:6px;background:#fff;cursor:pointer}
+.dev-color-lab__row input[type=text]{min-width:0;width:86px;padding:7px 5px;border:1px solid #9cbad0;border-radius:6px;background:#fff;color:#143d61;font:12px/1.2 ui-monospace,monospace}
+.dev-color-lab__row input.is-invalid{border-color:#c52b43;background:#fff0f2}
+.dev-color-lab__actions{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 8px}
+.dev-color-lab__message{min-height:18px;margin:4px 0;color:#496b84;font-size:11px}
+.dev-color-lab__code{display:none;width:100%;min-height:145px;margin:8px 0 0;border:1px solid #aec9df;border-radius:7px;padding:9px;background:#f3f8fe;color:#173d5f;font:11px/1.5 ui-monospace,monospace}
+.dev-color-lab__code.is-visible{display:block}
+.dev-color-lab.is-collapsed .dev-color-lab__body{display:none}
+@media(max-width:640px){.dev-color-lab{right:8px;bottom:8px;width:min(372px,calc(100vw - 16px));max-height:65dvh}}
+
+/* Spacing for the preview controls in the developer animation section. */
+.dev-color-lab__rows .dev-color-lab__intro { margin: 4px 0 6px; }
+.dev-color-lab__rows .dev-color-lab__actions { margin: 4px 0 7px; }

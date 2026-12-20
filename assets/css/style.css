@@ -13,6 +13,24 @@
     --shadow: 0 18px 50px rgba(21, 66, 109, .08);
     --max: 1140px;
     --radius: 16px;
+
+    /* Developer palette: preview with ?dev_colors=1. */
+    --experience-bg-start: #1b5d93;
+    --experience-bg-middle: #174c7b;
+    --experience-bg-end: #123e69;
+    --experience-heading-color: #ffffff;
+    --experience-body-color: #deedff;
+    --experience-intro-color: #d0e6f8;
+    --experience-label-color: #c1e9ff;
+    --experience-company-color: #b6e7ff;
+    --experience-link-color: #c3eaff;
+    --flight-bg-start: #f3faff;
+    --flight-bg-end: #e5f4ff;
+    --flight-card-bg: #2376ae;
+    --flight-card-text: #f0f8ff;
+    --flight-metric-bg: #f3faff;
+    --flight-metric-text: #1b4565;
+    --flight-details-text: #ecf7ff;
 }
 
 * {
@@ -895,7 +913,7 @@ footer {
 .experience-section {
     position: relative;
     overflow: hidden;
-    background: linear-gradient(160deg, #1b5d93 0%, #174c7b 55%, #123e69 100%);
+    background: linear-gradient(160deg, var(--experience-bg-start) 0%, var(--experience-bg-middle) 55%, var(--experience-bg-end) 100%);
     color: #e2efff;
 }
 
@@ -913,13 +931,13 @@ footer {
 
 .experience-section > .container { position: relative; }
 .experience-section .section-label,
-.experience-section .date { color: #c1e9ff; }
+.experience-section .date { color: var(--experience-label-color); }
 .experience-section h2,
 .experience-section h3,
-.experience-section h4 { color: #ffffff; }
+.experience-section h4 { color: var(--experience-heading-color); }
 .experience-section h2 { margin-bottom: 42px; }
 .experience-section .group-heading { border-left-color: #4aaff0; }
-.experience-section .group-heading p { color: #d0e6f8; }
+.experience-section .group-heading p { color: var(--experience-intro-color); }
 .experience-section .experience-group { margin-top: 46px; }
 .experience-section .timeline {
     position: relative;
@@ -962,11 +980,11 @@ footer {
     background: #63bdff;
     box-shadow: 0 0 0 2px rgba(99, 189, 255, .3);
 }
-.experience-section .timeline-description h4 { color: #ffffff; }
+.experience-section .timeline-description h4 { color: var(--experience-heading-color); }
 .experience-section .timeline-description p,
 .experience-section .experience-details,
-.experience-section .timeline-item p { color: #deedff; }
-.experience-section .company { color: #b6e7ff !important; }
+.experience-section .timeline-item p { color: var(--experience-body-color); }
+.experience-section .company { color: var(--experience-company-color) !important; }
 .experience-section .tags span {
     color: #e3f4ff;
     background: rgba(94, 171, 233, .13);
@@ -978,7 +996,7 @@ footer {
     display: inline-flex;
     align-items: center;
     gap: 12px;
-    color: #c3eaff;
+    color: var(--experience-link-color);
     font-weight: 700;
     cursor: pointer;
     list-style: none;
@@ -1197,7 +1215,7 @@ footer {
 
 
 /* ---- Flight-hour card design shared by compact and detailed presets ---- */
-.flight-section { background: linear-gradient(180deg, #f3faff, #e5f4ff); color: var(--text); }
+.flight-section { background: linear-gradient(180deg, var(--flight-bg-start), var(--flight-bg-end)); color: var(--text); }
 #flight-hours { scroll-margin-top: 90px; }
 .flight-heading { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:18px; margin-bottom:26px; }
 .flight-heading > div { flex:1 1 340px; }
@@ -1209,23 +1227,24 @@ footer {
 .flight-layout-switch a.is-current { color:#fff; background:#247db9; }
 .flight-layout-switch a:focus-visible { outline:2px solid #247db9; outline-offset:3px; }
 .flight-compact-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch; gap:16px; }
-.flight-compact-card { display:flex; flex-direction:column; min-width:0; height:100%; border:1px solid #2473aa; border-radius:15px; background:#2376ae; color:#f3faff; overflow:hidden; box-shadow:0 12px 30px rgba(13,48,77,.10); }
+.flight-compact-card { display:flex; flex-direction:column; min-width:0; height:100%; border:1px solid #2473aa; border-radius:15px; background:var(--flight-card-bg); color:#f3faff; overflow:hidden; box-shadow:0 12px 30px rgba(13,48,77,.10); }
 .flight-card-heading { position:relative; padding:22px 21px 14px; padding-right:88px; }
 .flight-card-icon { position:absolute; top:12px; right:14px; display:flex; align-items:center; justify-content:center; width:58px; height:58px; font-size:2.7rem; line-height:1.1; margin:0; }
 .flight-card-icon img { display:block; width:54px; height:54px; object-fit:contain; }
 /* Keep the original card hierarchy; only the icon moves to the free top-right corner. */
-.flight-card-title { font-size:.88rem; color:#f0f8ff; font-weight:700; margin:0 0 14px; }
+.flight-card-title { font-size:.88rem; color:var(--flight-card-text); font-weight:700; margin:0 0 14px; }
 .flight-hours-value { color:#fff; font-size:clamp(2rem,3vw,2.55rem); font-weight:800; font-variant-numeric:tabular-nums; line-height:1.12; margin:0; }
 .flight-hours-value small { font-size:.42em; color:#d8eeff; margin-left:3px; }
 .flight-total-caption { font-size:.72rem; color:#d2e8fb; margin:4px 0 0; }
-.flight-card-global { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; padding:10px 14px 14px; }
-.flight-global-metric { min-width:0; padding:11px 10px; border-radius:8px; background:#f3faff; color:#1b4565; }
+/* Two metric rows give all cards the same height before Show / Hide. */
+.flight-card-global { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(2,minmax(0,1fr)); height:184px; flex:none; gap:8px; padding:10px 14px 14px; }
+.flight-global-metric { min-width:0; padding:11px 10px; border-radius:8px; background:var(--flight-metric-bg); color:var(--flight-metric-text); }
 .flight-global-metric > span { display:block; font-size:.72rem; line-height:1.35; color:#4b6880; overflow-wrap:anywhere; }
-.flight-global-metric strong { display:block; margin-top:3px; font-size:1.15rem; color:#1b4565; line-height:1.2; font-variant-numeric:tabular-nums; }
+.flight-global-metric strong { display:block; margin-top:3px; font-size:1.15rem; color:var(--flight-metric-text); line-height:1.2; font-variant-numeric:tabular-nums; }
 .flight-card-global .flight-global-metric:last-child:nth-child(odd) { grid-column:1/-1; }
 /* No spacer before details; equal-height cards get any remaining room after the content. */
 .flight-aircraft-toggle { border-top:1px solid #68a6d2; }
-.flight-aircraft-toggle summary { display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; padding:14px 18px; cursor:pointer; list-style:none; color:#ecf7ff; font-size:.79rem; font-weight:700; }
+.flight-aircraft-toggle summary { display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; padding:14px 18px; cursor:pointer; list-style:none; color:var(--flight-details-text); font-size:.79rem; font-weight:700; }
 .flight-aircraft-toggle summary::-webkit-details-marker { display:none; }
 .flight-aircraft-toggle summary:hover { color:#fff; background:#1a659b; }
 .flight-aircraft-toggle summary:focus-visible { outline:2px solid #d6ecff; outline-offset:-3px; }
@@ -1244,4 +1263,135 @@ footer {
 .flight-footnote { color:var(--muted); margin:18px 0 0; font-size:.78rem; }
 .site-header .nav nav { gap:14px; }
 @media (max-width:950px) { .flight-compact-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-@media (max-width:640px) { .flight-compact-grid { grid-template-columns:1fr; } .flight-compact-card { height:auto; } }
+@media (max-width:640px) { .flight-compact-grid { grid-template-columns:1fr; } .flight-compact-card { height:auto; } .flight-card-global { height:auto; grid-template-rows:none; } }
+
+
+/* Aviation easter eggs: original local SVGs, no external assets. */
+.konami-flight {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    overflow: hidden;
+    pointer-events: none;
+}
+.konami-flight__aircraft {
+    position: absolute;
+    top: var(--aircraft-top, 29%);
+    left: -210px;
+    width: var(--aircraft-size, 110px);
+    filter: drop-shadow(0 8px 13px rgba(16,68,120,.24));
+    opacity: 0;
+    animation: konami-aircraft-pass 4.45s cubic-bezier(.28,.03,.71,.96) both;
+    animation-delay: var(--flight-delay, 0s);
+}
+.konami-flight__aircraft--airplane { --aircraft-top: 25%; --aircraft-size: 110px; --flight-delay: 0s; }
+.konami-flight__aircraft--helicopter { --aircraft-top: 35%; --aircraft-size: 97px; --flight-delay: .20s; }
+.konami-flight__aircraft--drone { --aircraft-top: 43%; --aircraft-size: 84px; --flight-delay: .34s; }
+.konami-flight[data-effect="radar"] .konami-flight__aircraft {
+    animation-delay: calc(var(--flight-delay) + 2.15s);
+}
+.konami-flight__aircraft svg { display: block; width: 100%; height: auto; overflow: visible; }
+.konami-flight__aircraft--airplane svg { transform: rotate(90deg); }
+/* The Web Animations API supplies a different curved path for every replay.
+   The original CSS keyframes remain as a fallback for older browsers. */
+.konami-flight__aircraft--random { animation: none; }
+.konami-flight__aircraft--airplane[data-direction="rtl"] svg { transform: rotate(-90deg); }
+.konami-flight__aircraft--helicopter[data-direction="rtl"] svg { transform: scaleX(-1); }
+.konami-flight__aircraft[data-direction="rtl"] .konami-flight__contrail {
+    right: auto;
+    left: 91%;
+    background: linear-gradient(90deg, #fff, rgba(149,213,255,.65), transparent);
+}
+.konami-flight__contrail {
+    position: absolute;
+    top: 48%;
+    right: 91%;
+    width: 170px;
+    height: 5px;
+    background: linear-gradient(90deg, transparent, rgba(149,213,255,.65), #fff);
+    border-radius: 100%;
+    transform: translateY(-50%);
+    filter: blur(2px);
+}
+.konami-flight__rotor { transform-box: fill-box; transform-origin: center; animation: konami-rotor .24s linear infinite; }
+.konami-flight__drone-props { animation: konami-props .22s ease-in-out infinite alternate; }
+.konami-flight__message {
+    position: absolute;
+    top: 13%;
+    left: 50%;
+    display: grid;
+    gap: 3px;
+    min-width: 230px;
+    padding: 13px 22px;
+    border: 1px solid rgba(186,225,255,.4);
+    border-radius: 999px;
+    background: rgba(19,69,112,.94);
+    color: #f3faff;
+    text-align: center;
+    box-shadow: 0 16px 38px rgba(13,47,85,.22);
+    animation: konami-message 4.6s ease-in-out both;
+}
+.konami-flight[data-effect="radar"] .konami-flight__message { animation-duration: 7s; }
+.konami-flight__message strong { font-size: .8rem; letter-spacing: .13em; }
+.konami-flight__message span { font-size: .72rem; color: #cbe9ff; }
+.konami-flight__radar {
+    position: absolute;
+    left: 50%;
+    top: 53%;
+    width: min(310px, 60vw, 48dvh);
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 2px solid #91daff;
+    border-radius: 50%;
+    background:
+        linear-gradient(90deg, transparent calc(50% - .5px), rgba(121,222,255,.29) 50%, transparent calc(50% + .5px)),
+        linear-gradient(transparent calc(50% - .5px), rgba(121,222,255,.29) 50%, transparent calc(50% + .5px)),
+        repeating-radial-gradient(circle, transparent 0 21%, rgba(131,228,255,.23) 21.3% 21.8%, transparent 22.2% 44%),
+        radial-gradient(circle, rgba(21,87,128,.95), rgba(7,39,73,.93));
+    box-shadow: 0 0 0 9px rgba(78,177,238,.12), 0 18px 60px rgba(6,43,76,.35);
+    transform: translate(-50%,-50%);
+    animation: konami-radar-fade 3.1s ease-in-out both;
+}
+.konami-flight__radar-sweep {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, rgba(119,224,255,.00) 0deg, transparent 300deg, rgba(126,225,255,.07) 320deg, rgba(138,235,255,.44) 356deg, rgba(221,251,255,.80) 360deg);
+    animation: konami-radar-spin 1.35s linear infinite;
+}
+.konami-flight__contact {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #d8f6ff;
+    box-shadow: 0 0 0 4px rgba(111,221,255,.23), 0 0 18px 6px rgba(147,232,255,.65);
+    opacity: 0;
+    animation: konami-contact .32s ease-out forwards;
+}
+.konami-flight__contact--airplane { left: 68%; top: 25%; animation-delay: .55s; }
+.konami-flight__contact--helicopter { left: 26%; top: 55%; animation-delay: 1.13s; }
+.konami-flight__contact--drone { left: 55%; top: 75%; animation-delay: 1.70s; }
+@keyframes konami-aircraft-pass {
+    0% { transform: translateX(0) translateY(20px) scale(.95); opacity: 0; }
+    12% { opacity: 1; }
+    83% { opacity: 1; }
+    100% { transform: translateX(calc(100vw + 445px)) translateY(-34px) scale(1.02); opacity: 0; }
+}
+@keyframes konami-message {
+    0%, 8%, 100% { opacity: 0; transform: translate(-50%,12px); }
+    19%, 78% { opacity: 1; transform: translate(-50%,0); }
+}
+@keyframes konami-radar-spin { to { transform: rotate(360deg); } }
+@keyframes konami-radar-fade {
+    0% { opacity: 0; transform: translate(-50%,-50%) scale(.85); }
+    13%, 67% { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%,-50%) scale(1.06); }
+}
+@keyframes konami-contact { to { opacity: 1; } }
+@keyframes konami-rotor { to { transform: rotate(360deg); } }
+@keyframes konami-props { to { opacity: .38; } }
+@media (prefers-reduced-motion: reduce) {
+    .konami-flight__aircraft, .konami-flight__radar { display: none; animation: none; }
+    .konami-flight__message { animation: none !important; opacity: 1; transform: translateX(-50%); }
+}

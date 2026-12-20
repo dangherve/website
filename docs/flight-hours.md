@@ -11,8 +11,9 @@ flight-hour total remain on the left.
 
 Professional Experience returns to its dark timeline style, now on a clearer blue gradient (#1b5d93 → #123e69) with translucent dark cards, white headings and light-blue details. Flight Experience remains unchanged, with its lighter sky-blue cards (#2376ae).
 
-Each card still has an equal-height outer box and a full-width Show/Hide
-disclosure bar. Any extra height stays **below** the content.
+Each card retains its equal-height outer box. The metrics reserve two rows (184px) on desktop, aligning the Show/Hide controls across Airplane, Helicopter and UAV. On phones they return to natural height, and each card still opens independently.
+
+Use the opt-in developer color tester with `?dev_colors=1` to preview palette changes, reset and copy CSS. See `docs/color-lab.md`. It is not loaded during ordinary browsing.
 
 ## Dynamic compact/detailed selector
 
